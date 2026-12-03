@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Cairo", sans-serif;
+  --font-sans: "Tajawal", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-navy-950: #071326;
+  --color-navy-900: #0b1d3a;
+  --color-navy-800: #112a52;
+  --color-navy-700: #1a3b70;
+  --color-survey-orange: #ea580c;
+  --color-survey-orange-bright: #f97316;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to left, rgba(11, 29, 58, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 29, 58, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to left, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+/* حركة ظهور العناصر */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+.reveal       { animation: reveal-up 0.7s ease-out both; }
+.reveal-d1    { animation-delay: 0.15s; }
+.reveal-d2    { animation-delay: 0.3s; }
+.reveal-d3    { animation-delay: 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+}
